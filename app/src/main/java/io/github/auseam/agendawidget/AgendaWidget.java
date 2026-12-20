@@ -5,7 +5,6 @@ import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
-import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -203,14 +202,8 @@ public final class AgendaWidget extends AppWidgetProvider {
             if (right || below) description += "，" + countdown;
             row.setContentDescription(R.id.entry, description);
 
-            Uri event = ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, entry.id());
-            Intent detail = new Intent(Intent.ACTION_VIEW, event)
-                    .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, entry.begin())
-                    .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, entry.end());
-            long openDate = entry.allDay() ? entry.day().atTime(12, 0).atZone(ZoneId.systemDefault())
-                    .toInstant().toEpochMilli() : entry.begin();
             row.setOnClickPendingIntent(R.id.entry, click(context, 10 + index,
-                    calendarAction(context, detail, calendarAction(context, viewDay(openDate), settingsActivity))));
+                    EventLinkActivity.pending(context, entry)));
             widget.addView(R.id.rows, row);
         }
         return widget;
@@ -234,14 +227,14 @@ public final class AgendaWidget extends AppWidgetProvider {
         return date + " " + (use24 ? TIME24 : TIME12).format(entry.time());
     }
 
-    private static Intent viewDay(long time) {
+    static Intent viewDay(long time) {
         Uri uri = CalendarContract.CONTENT_URI.buildUpon()
                 .appendPath("time").appendPath(Long.toString(time)).build();
         return new Intent(Intent.ACTION_VIEW, uri);
     }
 
     // Resolve explicitly. A generic VIEW handler must not receive calendar IDs or times.
-    private static Intent calendarAction(Context context, Intent action, Intent fallback) {
+    static Intent calendarAction(Context context, Intent action, Intent fallback) {
         PackageManager manager = context.getPackageManager();
         ComponentName preferred = action.resolveActivity(manager);
         ComponentName only = null;

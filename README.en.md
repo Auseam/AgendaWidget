@@ -10,7 +10,7 @@ A transparent home screen widget for upcoming calendar events. White text works 
 2. Long-press an empty area of the home screen, open the widget picker and add **透明日程**. Resize it to fit.
 3. In the app, use **内容** for event types and date ranges, and **样式** for appearance. Tap **应用到桌面** to apply.
 
-Tapping an event sends its identifier and start and end times only to a compatible calendar handler with calendar read access. When only a day view is available it receives the date and time. Otherwise the widget returns to its settings. Where available, **+** opens the system calendar editor. The user chooses whether to save an event.
+On every event tap, the widget checks its own calendar access and that of the destination app before sharing the event identifier and start and end times with an explicitly selected viewer. When only a day view is available it receives the date and time. Otherwise the widget returns to its settings. Where available, **+** opens the system calendar editor. The user chooses whether to save an event.
 
 The widget reads visible events from the Android calendar provider. Special categories such as birthdays, anniversaries and countdowns depend on provider-specific flags used by Xiaomi Calendar. Other providers may expose only ordinary events. Pinning selects the next occurrence of a recognized special date within two years. System power management can delay refreshes.
 
