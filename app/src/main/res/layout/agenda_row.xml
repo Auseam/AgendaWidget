@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/entry" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:minHeight="30dp"
+    android:gravity="center_vertical">
+    <TextView android:layout_width="14dp" android:layout_height="wrap_content"
+        android:gravity="center" android:importantForAccessibility="no"
+        android:text="•" android:textColor="#C4FFFFFF"
+        android:includeFontPadding="false" android:textSize="15sp" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical" android:paddingEnd="3dp">
+        <TextView android:id="@+id/title" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
+            android:textColor="#FFFFFF" android:includeFontPadding="false" android:textSize="15sp" />
+        <LinearLayout android:id="@+id/details" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:id="@+id/time" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:maxLines="1" android:ellipsize="end"
+                android:textColor="#D9FFFFFF" android:includeFontPadding="false" android:textSize="11sp" />
+            <TextView android:id="@+id/remaining_below" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:maxLines="1" android:visibility="gone"
+                android:ellipsize="end" android:textColor="#FFFFFF"
+                android:includeFontPadding="false" android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/remaining" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:maxLines="1"
+        android:ellipsize="end" android:textColor="#FFFFFF"
+        android:includeFontPadding="false" android:textSize="13sp" />
+</LinearLayout>

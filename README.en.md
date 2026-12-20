@@ -1,0 +1,35 @@
+# AgendaWidget
+
+[简体中文](README.md) · Android 10+ · Simplified Chinese interface
+
+A transparent home screen widget for upcoming calendar events. White text works best on darker wallpapers. Choose how many rows to show, adjust the font sizes and turn dates or countdowns on or off.
+
+## Getting started
+
+1. Open **透明日程** and grant read access to the calendar.
+2. Long-press an empty area of the home screen, open the widget picker and add **透明日程**. Resize it to fit.
+3. In the app, use **内容** for event types and date ranges, and **样式** for appearance. Tap **应用到桌面** to apply.
+
+Tapping an event sends its identifier and start and end times only to a compatible calendar handler with calendar read access. When only a day view is available it receives the date and time. Otherwise the widget returns to its settings. Where available, **+** opens the system calendar editor. The user chooses whether to save an event.
+
+The widget reads visible events from the Android calendar provider. Special categories such as birthdays, anniversaries and countdowns depend on provider-specific flags used by Xiaomi Calendar. Other providers may expose only ordinary events. Pinning selects the next occurrence of a recognized special date within two years. System power management can delay refreshes.
+
+## Privacy
+
+The only requested permission is `READ_CALENDAR`. The app has no network permission, account requirement, analytics or ad SDKs. Preferences and the local identifier of a pinned event stay in app storage. Event titles and times are visible on the home screen. A launcher may cache the last widget view.
+
+For immediate privacy, remove the widget before revoking calendar access. Reopening the app after revocation requests a widget refresh. Use fictional events in bug reports and hide unrelated content in screenshots.
+
+## Build
+
+Use JDK 17 or 21, Android SDK Platform 34 and Build Tools 34.0.0. Set `ANDROID_HOME` or open the project in Android Studio and select the SDK. The first build downloads Gradle and its dependencies.
+
+```sh
+./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleDebug
+```
+
+In Windows PowerShell use `.\gradlew.bat` in place of `./gradlew`. The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The application ID is `io.github.auseam.agendawidget`. The `:app:assembleRelease` task creates an unsigned release build.
+
+## License
+
+Original project files are available under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. See [third-party notices](THIRD_PARTY.md) for the Gradle Wrapper and other components.
