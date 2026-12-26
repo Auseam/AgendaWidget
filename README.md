@@ -1,8 +1,35 @@
 # 透明日程 · AgendaWidget
 
-[English](README.en.md) · Android 10 及以上 · 简体中文界面
+[English](README.en.md) · Android 10+ · 简体中文界面
 
-在桌面查看接下来的日程、日期和倒数天数。透明背景配白字，适合较深的壁纸。可以分别调整普通日程和重要日期的显示范围，也可以只留标题，把日程压到一两行。
+在桌面查看即将到来的日程，选择要显示的日期范围，给重要日子加上倒数。透明背景和白色文字适合深色壁纸。
+
+**[下载 v0.2.2 APK](https://github.com/Auseam/AgendaWidget/releases/download/v0.2.2/AgendaWidget-v0.2.2.apk)** · [版本说明](https://github.com/Auseam/AgendaWidget/releases/tag/v0.2.2) · [校验文件](https://github.com/Auseam/AgendaWidget/releases/download/v0.2.2/SHA256SUMS.txt)
+
+<p>
+  <img src="docs/screenshots/home.png" alt="桌面上的虚构日程" width="288">
+  <img src="docs/screenshots/content.png" alt="日期范围与类别" width="288">
+</p>
+
+桌面上的虚构日程 · 日期范围与类别
+
+## 安装
+
+用手机打开上方 APK 链接，下载后点开文件安装。如果 Android 提示，请仅为本次使用的下载应用授权，安装完成后可关闭该权限。确认文件名是 `AgendaWidget-v0.2.2.apk`。
+
+<details>
+<summary>核验下载文件和签名证书</summary>
+
+本项目使用独立发布签名。若同包名的本地构建签名不同，请先保留原有数据，避免直接卸载。
+
+- APK SHA-256  `75c1824618e743b6f18d02f7ed24ff6cc2fe80caf531b18636d2f78a9114b169`
+- 签名证书 SHA-256  `7bb6f5329d07f09ccb61c91d9af3954568b4810c5eff65cb5597bf1a4fdb2a2b`
+
+~~~powershell
+Get-FileHash -Algorithm SHA256 .\AgendaWidget-v0.2.2.apk
+~~~
+
+</details>
 
 ## 使用
 

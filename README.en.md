@@ -1,8 +1,35 @@
 # AgendaWidget
 
-[简体中文](README.md) · Android 10+ · Simplified Chinese interface
+[简体中文](README.md) · Android 10+ · App interface in Simplified Chinese
 
-A transparent home screen widget for upcoming calendar events. White text works best on darker wallpapers. Choose how many rows to show, adjust the font sizes and turn dates or countdowns on or off.
+Keep your next appointments and countdowns on the home screen. Choose a date range and pin an important day. A dark wallpaper works well behind the transparent widget.
+
+**[Download v0.2.2 APK](https://github.com/Auseam/AgendaWidget/releases/download/v0.2.2/AgendaWidget-v0.2.2.apk)** · [Release notes](https://github.com/Auseam/AgendaWidget/releases/tag/v0.2.2) · [Checksums](https://github.com/Auseam/AgendaWidget/releases/download/v0.2.2/SHA256SUMS.txt)
+
+<p>
+  <img src="docs/screenshots/home.png" alt="Home screen with fictional events" width="288">
+  <img src="docs/screenshots/content.png" alt="Event types and date ranges" width="288">
+</p>
+
+Home screen with fictional events · Event types and date ranges
+
+## Install
+
+Download `AgendaWidget-v0.2.2.apk` to your phone and open the file. If prompted, allow this download source to install apps. You can switch that permission off afterwards.
+
+<details>
+<summary>Verify the download and signing certificate</summary>
+
+This app has its own release key. Android cannot update a build signed with another key in place. Preserve your existing data before considering a reinstall.
+
+- APK SHA-256  `75c1824618e743b6f18d02f7ed24ff6cc2fe80caf531b18636d2f78a9114b169`
+- Signing certificate SHA-256  `7bb6f5329d07f09ccb61c91d9af3954568b4810c5eff65cb5597bf1a4fdb2a2b`
+
+~~~powershell
+Get-FileHash -Algorithm SHA256 .\AgendaWidget-v0.2.2.apk
+~~~
+
+</details>
 
 ## Getting started
 
